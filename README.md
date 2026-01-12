@@ -19,8 +19,8 @@ I love building clean, functional tools — especially ones involving **medical 
 AI experiments, and modern web technologies.
 
 I enjoy:  
-- Learning **C++**, **JavaScript**, **React.js**  
-- Experimenting with **AI/ML**, esp. dental X-ray analysis  
+- Learning **C++**, **JavaScript**, **React.js**, **Python**
+- Experimenting with **AI/ML** 
 - Creating simple, aesthetic UI layouts  
 - Gaming, music, and deep-focus coding  
 
