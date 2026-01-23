@@ -13,78 +13,21 @@
 
 ---
 
-## 🌿 About Me  
-I'm **Prasad**, a developer exploring the intersection of **AI + the Web**.  
-I love building clean, functional tools — especially ones involving **medical imaging**,  
-AI experiments, and modern web technologies.
+# 💫 About Me:
+I'm Prasad, a developer exploring the intersection of AI + the Web.<br>I love building clean, functional tools — especially ones involving medical imaging,<br>AI experiments, and modern web technologies.<br><br>I enjoy:<br><br>- Learning C++, JavaScript, React.js, Python<br>- Experimenting with AI/ML<br>- Creating simple, aesthetic UI layouts<br>- Gaming, music, and deep-focus coding
 
-I enjoy:  
-- Learning **C++**, **JavaScript**, **React.js**, **Python**
-- Experimenting with **AI/ML** 
-- Creating simple, aesthetic UI layouts  
-- Gaming, music, and deep-focus coding  
 
----
+## 🌐 Socials:
+[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/aprxsad._) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/prasad-anand) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:prasad.anand412@gmail.com) 
 
-## 🧰 Tech I Use  
-<p align="left">
-  <img src="https://img.shields.io/badge/Python-6C63FF?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/C-6C63FF?style=for-the-badge&logo=c&logoColor=white" />
-  <img src="https://img.shields.io/badge/C++-6C63FF?style=for-the-badge&logo=cplusplus&logoColor=white" />
-  <img src="https://img.shields.io/badge/HTML-6C63FF?style=for-the-badge&logo=html5&logoColor=white" />
-  <img src="https://img.shields.io/badge/CSS-6C63FF?style=for-the-badge&logo=css3&logoColor=white" />
-  <img src="https://img.shields.io/badge/JavaScript-6C63FF?style=for-the-badge&logo=javascript&logoColor=black" />
-</p>
+# 💻 Tech Stack:
+![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=flat-square&logo=css3&logoColor=white) ![C](https://img.shields.io/badge/c-%2300599C.svg?style=flat-square&logo=c&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=flat-square&logo=c%2B%2B&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=flat-square&logo=html5&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=flat-square&logo=javascript&logoColor=%23F7DF1E) ![Markdown](https://img.shields.io/badge/markdown-%23000000.svg?style=flat-square&logo=markdown&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=flat-square&logo=python&logoColor=ffdd54) ![Bash Script](https://img.shields.io/badge/bash_script-%23121011.svg?style=flat-square&logo=gnu-bash&logoColor=white) ![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=flat-square&logo=php&logoColor=white) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=flat-square&logo=typescript&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-%23039BE5.svg?style=flat-square&logo=firebase) ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=flat-square&logo=vercel&logoColor=white) ![Netlify](https://img.shields.io/badge/netlify-%23000000.svg?style=flat-square&logo=netlify&logoColor=#00C7B7) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=flat-square&logo=react&logoColor=%2361DAFB) ![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=flat-square&logo=fastapi) ![Django](https://img.shields.io/badge/django-%23092E20.svg?style=flat-square&logo=django&logoColor=white) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=flat-square&logo=tailwind-css&logoColor=white) ![Nginx](https://img.shields.io/badge/nginx-%23009639.svg?style=flat-square&logo=nginx&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=flat-square&logo=mysql&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-a08021?style=flat-square&logo=firebase&logoColor=ffcd34) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=flat-square&logo=scikit-learn&logoColor=white) ![Scipy](https://img.shields.io/badge/SciPy-%230C55A5.svg?style=flat-square&logo=scipy&logoColor=%white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=flat-square&logo=pandas&logoColor=white) ![Plotly](https://img.shields.io/badge/Plotly-%233F4F75.svg?style=flat-square&logo=plotly&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=flat-square&logo=Matplotlib&logoColor=black) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=flat-square&logo=numpy&logoColor=white) ![Notion](https://img.shields.io/badge/Notion-%23000000.svg?style=flat-square&logo=notion&logoColor=white) ![Raspberry Pi](https://img.shields.io/badge/-Raspberry_Pi-C51A4A?style=flat-square&logo=Raspberry-Pi) ![AMD](https://img.shields.io/badge/AMD-%23000000.svg?style=flat-square&logo=amd&logoColor=white) ![nVIDIA](https://img.shields.io/badge/nVIDIA-%2376B900.svg?style=flat-square&logo=nVIDIA&logoColor=white)
+# 📊 GitHub Stats:
+![](https://github-readme-stats.vercel.app/api?username=prasadanand412&theme=transparent&hide_border=true&include_all_commits=false&count_private=false)<br/>
+![](https://nirzak-streak-stats.vercel.app/?user=prasadanand412&theme=transparent&hide_border=true)<br/>
+![](https://github-readme-stats.vercel.app/api/top-langs/?username=prasadanand412&theme=transparent&hide_border=true&include_all_commits=false&count_private=false&layout=compact)
 
 ---
+[![](https://visitcount.itsvg.in/api?id=prasadanand412&icon=0&color=0)](https://visitcount.itsvg.in)
 
-## 📌 Featured Work  
-Here’s what I’m currently working on:
-
-### ➤ **[HTMLcode](https://github.com/prasadanand412/HTMLcode)**  
-Practicing HTML structures & layouts.
-
-### ➤ **[wellness](https://github.com/prasadanand412/wellness)**  
-A clean CSS project for wellness UI.
-
-### ➤ **[pluswellness](https://github.com/prasadanand412/pluswellness)**  
-A TypeScript + minimal UI experiment.
-
----
-
-## 📊 GitHub Stats (Minimal Theme)  
-<p align="center">
-  <img height="150" src="https://github-readme-stats.vercel.app/api?username=prasadanand412&show_icons=true&theme=graywhite&hide_border=true&rank_icon=github" />
-  <img height="150" src="https://github-readme-stats.vercel.app/api/top-langs/?username=prasadanand412&layout=compact&theme=graywhite&hide_border=true" />
-</p>
-
----
-
-## 📈 Contribution Activity  
-<p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=prasadanand412&theme=default&hide_border=true" />
-</p>
-
----
-
-## 📬 Connect With Me  
-<p>
-  <a href="mailto:prasad.anand412@gmail.com">
-    <img src="https://img.shields.io/badge/Email-6C63FF?style=for-the-badge&logo=gmail&logoColor=white"/>
-  </a>
-  <a href="https://www.linkedin.com/in/prasad-anand-b59218333">
-    <img src="https://img.shields.io/badge/LinkedIn-6C63FF?style=for-the-badge&logo=linkedin&logoColor=white"/>
-  </a>
-  <a href="https://www.instagram.com/aprxsad._">
-    <img src="https://img.shields.io/badge/Instagram-6C63FF?style=for-the-badge&logo=instagram&logoColor=white"/>
-  </a>
-</p>
-
----
-
-## 🌱 Small Quote  
-> “Clean code. Clear mind.”  
-
----
-
-<p align="center">⭐ If you like my profile, consider starring my repositories!</p>
+<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
