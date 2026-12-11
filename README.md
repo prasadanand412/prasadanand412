@@ -46,7 +46,7 @@ More case studies (with demos) at [prasadanand.in](https://www.prasadanand.in).
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/prasadanand412/prasadanand412/output/snake.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/prasadanand412/prasadanand412/output/snake-dark.svg" />
     <img src="https://raw.githubusercontent.com/prasadanand412/prasadanand412/output/snake-light.svg" alt="Contribution snake eating the contribution graph" />
   </picture>
 </p>
