@@ -1,42 +1,42 @@
-"""Generate the profile banner: procedural contour waves + sun over a cream band.
+"""Generate the profile poster: seigaiha scallop waves + sun over a cream band.
 
-Run: python assets/generate_banner.py  (regenerates assets/poster.svg)
+Run: python assets/generate_banner.py  (regenerates assets/poster-v3.svg)
 """
-import math
 from pathlib import Path
 
 W, H = 1600, 420
 BAND_Y = 302
-COLORS = ["#315649", "#5f7a6a", "#9db3a8", "#46584c", "#202c26"]
+RING_COLORS = ["#202c26", "#315649", "#5f7a6a", "#9db3a8"]
 
 
-def wave_path(base_y: float, row: int) -> str:
-    pts = []
-    x = 0
-    while x <= W:
-        y = (
-            base_y
-            + math.sin(x * 0.004 + row * 0.9) * 10
-            + math.sin(x * 0.0013 + row * 2.1) * 14
+def scallop(cx: int, cy: int) -> str:
+    paths = []
+    for ri, r in enumerate([66, 50, 34, 18]):
+        color = RING_COLORS[ri]
+        opacity = 0.55 + ri * 0.12
+        paths.append(
+            f'<path d="M{cx - r},{cy} A{r},{r} 0 0 1 {cx + r},{cy}" fill="none" '
+            f'stroke="{color}" stroke-width="5" opacity="{opacity:.2f}"/>'
         )
-        pts.append(f"{x},{y:.1f}")
-        x += 25
-    return "M" + " L".join(pts)
+    return "\n".join(paths)
 
 
-parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="Prasad Anand — wave poster">']
+parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="Prasad Anand — seigaiha wave poster">']
 parts.append(f'<rect width="{W}" height="{H}" fill="#f5f3eb"/>')
-# sun
-parts.append('<circle cx="1240" cy="140" r="118" fill="#b4552d"/>')
-# contour waves
-for row in range(14):
-    base = 58 + row * 18
-    color = COLORS[row % len(COLORS)]
-    opacity = 0.35 + (row / 13) * 0.55
-    parts.append(
-        f'<path d="{wave_path(base, row)}" fill="none" stroke="{color}" '
-        f'stroke-width="2" opacity="{opacity:.2f}"/>'
-    )
+# sun disc + offset ring
+parts.append('<circle cx="1180" cy="155" r="205" fill="#b4552d"/>')
+parts.append('<circle cx="1180" cy="155" r="228" fill="none" stroke="#315649" stroke-width="3" opacity="0.5"/>')
+# seigaiha scallop field (rows overlap; band drawn over the bottom)
+row = 0
+cy = 150
+while cy <= 440:
+    offset = 32 if row % 2 else 0
+    cx = -64 + offset
+    while cx <= W + 64:
+        parts.append(scallop(cx, cy))
+        cx += 64
+    cy += 34
+    row += 1
 # bottom band (poster caption block)
 parts.append(f'<rect x="0" y="{BAND_Y}" width="{W}" height="{H - BAND_Y}" fill="#f5f3eb"/>')
 parts.append(f'<rect x="0" y="{BAND_Y}" width="{W}" height="3" fill="#315649"/>')
@@ -58,6 +58,6 @@ parts.append(
 )
 parts.append("</svg>")
 
-out = Path(__file__).with_name("poster.svg")
+out = Path(__file__).with_name("poster-v3.svg")
 out.write_text("\n".join(parts), encoding="utf-8")
 print(f"wrote {out} ({out.stat().st_size} bytes)")
