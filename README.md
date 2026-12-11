@@ -1,9 +1,6 @@
-<!-- Typing SVG -->
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?size=26&duration=3500&color=315649&center=true&vCenter=true&width=520&lines=AI%2FML+Engineer;I+build+models.+I+check+whether+they+work.;Pune%2C+India" />
+  <img src="./assets/banner.svg" alt="Prasad Anand — AI/ML Engineer, Pune, India" width="100%" />
 </p>
-
-<br>
 
 <div align="center">
   <img src="https://img.shields.io/badge/Location-Pune%2C%20India-315649?style=flat-square" />
@@ -26,11 +23,20 @@ Most of my work lives in the boring half — schemas, evals, deployments, retrie
 
 ## Featured work
 
-- **[OilTrace](https://oiltrace.vercel.app)** — finds oil slicks in Sentinel-1 SAR imagery, backtracks drift to a likely release point, and ranks candidate vessels from AIS tracks. `PyTorch · FastAPI · Render` · [Source](https://github.com/prasadanand412/oiltrace)
-- **[BatchMargin](https://pypi.org/project/batchmargin/)** *(in development)* — training preflight for a single NVIDIA GPU: batch-size search within a VRAM budget, gradient audits, JSON/Markdown reports for CI. `Python · PyTorch · CUDA` · [Source](https://github.com/prasadanand412/batchmargin)
-- **[WellnessPlus](https://wellnesspluss.vercel.app)** — daily health signals and symptom-based predictions in one place. `React · Supabase · Tailwind`
-- **[Blood Bank Management](https://blood-bank-management-system-xi-teal.vercel.app)** — donor registration, blood inventory and hospital requests with transactional integrity. `FastAPI · PostgreSQL` · [Source](https://github.com/prasadanand412/blood-bank-management-system)
-- **[DocuSense](https://github.com/prasadanand412/DocuSense-document-extractor)** — long documents in, structured terms/clauses/risks out, via a local Qwen 2.5 model with Gemini fallback. `Python · Ollama · Gemini`
+<p align="center">
+  <a href="https://github.com/prasadanand412/oiltrace"><img src="https://github-readme-stats.vercel.app/api/pin/?username=prasadanand412&repo=oiltrace&bg_color=f5f3eb&title_color=315649&text_color=202c26&icon_color=315649&border_color=cdcec1&show_owner=false" alt="OilTrace repository card" /></a>
+  <a href="https://github.com/prasadanand412/batchmargin"><img src="https://github-readme-stats.vercel.app/api/pin/?username=prasadanand412&repo=batchmargin&bg_color=f5f3eb&title_color=315649&text_color=202c26&icon_color=315649&border_color=cdcec1&show_owner=false" alt="BatchMargin repository card" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/prasadanand412/blood-bank-management-system"><img src="https://github-readme-stats.vercel.app/api/pin/?username=prasadanand412&repo=blood-bank-management-system&bg_color=f5f3eb&title_color=315649&text_color=202c26&icon_color=315649&border_color=cdcec1&show_owner=false" alt="Blood Bank Management repository card" /></a>
+  <a href="https://github.com/prasadanand412/DocuSense-document-extractor"><img src="https://github-readme-stats.vercel.app/api/pin/?username=prasadanand412&repo=DocuSense-document-extractor&bg_color=f5f3eb&title_color=315649&text_color=202c26&icon_color=315649&border_color=cdcec1&show_owner=false" alt="DocuSense repository card" /></a>
+</p>
+
+- **[OilTrace](https://oiltrace.vercel.app)** — SAR oil-spill detection → drift backtracking → AIS vessel ranking. `PyTorch · FastAPI · Render`
+- **[BatchMargin](https://pypi.org/project/batchmargin/)** *(in development)* — PyTorch/CUDA training preflight: batch-size search within a VRAM budget, gradient audits, CI reports. `Python · PyTorch · CUDA`
+- **[WellnessPlus](https://wellnesspluss.vercel.app)** — daily health signals and symptom-based predictions. `React · Supabase · Tailwind`
+- **[Blood Bank Management](https://blood-bank-management-system-xi-teal.vercel.app)** — donor, inventory and hospital-request system with transactional integrity. `FastAPI · PostgreSQL`
+- **[DocuSense](https://github.com/prasadanand412/DocuSense-document-extractor)** — long documents in, structured terms/clauses/risks out (local Qwen 2.5 + Gemini fallback). `Python · Ollama · Gemini`
 
 More case studies (with demos) at [prasadanand.in](https://www.prasadanand.in).
 
@@ -49,7 +55,12 @@ More case studies (with demos) at [prasadanand.in](https://www.prasadanand.in).
 
 ![](https://github-readme-stats.vercel.app/api?username=prasadanand412&theme=transparent&hide_border=true&include_all_commits=false&count_private=false)<br/>
 ![](https://nirzak-streak-stats.vercel.app/?user=prasadanand412&theme=transparent&hide_border=true)<br/>
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=prasadanand412&theme=transparent&hide_border=true&include_all_commits=false&count_private=false&layout=compact)
+![](https://github-readme-stats.vercel.app/api/top-langs/?username=prasadanand412&theme=transparent&hide_border=true&include_all_commits=false&count_private=false&layout=compact)<br/>
+![](https://github-readme-activity-graph.vercel.app/graph?username=prasadanand412&custom_title=Contribution%20activity&bg_color=transparent&color=202c26&line=315649&point=315649&hide_border=true&area=false)
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/prasadanand412/prasadanand412/output/snake.svg" alt="Contribution snake eating the contribution graph" />
+</p>
 
 ---
 

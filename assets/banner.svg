@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" role="img" aria-label="Prasad Anand — AI/ML Engineer, Pune, India">
+  <rect width="1600" height="420" fill="#f5f3eb"/>
+  <rect x="0" y="0" width="10" height="420" fill="#315649"/>
+  <text x="84" y="96" font-family="ui-monospace, Menlo, monospace" font-size="21" letter-spacing="6" fill="#535f55">AI/ML ENGINEER · PUNE, INDIA</text>
+  <text x="80" y="212" font-family="Georgia, 'Times New Roman', serif" font-size="118" fill="#202c26">Prasad Anand</text>
+  <text x="84" y="282" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="42" fill="#315649">I build models. I check whether they work.</text>
+  <line x1="84" y1="322" x2="760" y2="322" stroke="#315649" stroke-width="3"/>
+  <text x="84" y="364" font-family="ui-monospace, Menlo, monospace" font-size="19" letter-spacing="2" fill="#535f55">18.52° N · 73.86° E — DOCUMENT INTELLIGENCE · SATELLITE IMAGERY · TRAINING TOOLING</text>
+  <g transform="translate(1450 118)" fill="none" stroke="#315649" stroke-width="6" stroke-linecap="round">
+    <path d="M0 -62 C22 -22 44 6 44 30 a44 44 0 1 1 -88 0 C-44 6 -22 -22 0 -62 Z"/>
+    <path d="M-24 34 q8 -9 16 0 t16 0 t16 0" stroke-width="4"/>
+    <path d="M-24 50 q8 -9 16 0 t16 0 t16 0" stroke-width="4"/>
+  </g>
+</svg>
