@@ -20,7 +20,7 @@ from PIL import ImageFont
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent
-COLS, ROWS = 150, 48
+COLS, ROWS = 112, 48
 FS = 14
 LINE_H = 16
 
@@ -182,7 +182,7 @@ parts = [
     "<style>"
     ".grpA,.grpB{animation:grade 16s linear infinite}"
     ".grpB{animation-delay:-8s}"
-    "@keyframes grade{0%{opacity:1}42%{opacity:1}50%{opacity:0}92%{opacity:0}100%{opacity:1}}"
+    "@keyframes grade{0%,49%{opacity:1}50%,99%{opacity:0}100%{opacity:1}}"
     ".drift{animation:drift 18s ease-in-out infinite alternate}"
     "@keyframes drift{from{transform:translate(-4px,2px)}to{transform:translate(4px,-2px)}}"
     "</style>",
@@ -209,12 +209,12 @@ for grade in ("A", "B"):
     parts.append("</g>")
 parts.append("</g></svg>")
 
-out = HERE / "poster-blockbh.svg"
+out = HERE / "poster-blockbh-v2.svg"
 out.write_text("\n".join(parts), encoding="utf-8")
 
 readme = ROOT / "README.md"
 text = readme.read_text(encoding="utf-8")
-img = '<p align="center">\n  <img src="./assets/poster-blockbh.svg" alt="Prasad Anand — block-print black hole poster" width="100%" />\n</p>'
+img = '<p align="center">\n  <img src="./assets/poster-blockbh-v2.svg" alt="Prasad Anand — block-print black hole poster" width="100%" />\n</p>'
 block = f"<!-- ascii-art:start -->\n{img}\n<!-- ascii-art:end -->"
 if "<!-- ascii-art:start -->" in text:
     text = re.sub(r"<!-- ascii-art:start -->.*?<!-- ascii-art:end -->", block, text, flags=re.S)
