@@ -1,17 +1,15 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="Prasad Anand — AI/ML Engineer, Pune, India" width="100%" />
+  <img src="./assets/banner.svg" alt="Prasad Anand — generative wave poster" width="100%" />
 </p>
 
-<div align="center">
-  <img src="https://img.shields.io/badge/Location-Pune%2C%20India-315649?style=flat-square" />
-  <img src="https://img.shields.io/badge/Pronouns-He%2FHim-315649?style=flat-square" />
-  <a href="https://www.prasadanand.in"><img src="https://img.shields.io/badge/Portfolio-prasadanand.in-315649?style=flat-square" /></a>
-  <img src="https://komarev.com/ghpvc/?username=prasadanand412&style=flat-square&color=315649" />
-</div>
+<p align="center">
+  <code>PUNE, INDIA · HE/HIM · <a href="https://www.prasadanand.in">PRASADANAND.IN</a></code>
+  <img src="https://komarev.com/ghpvc/?username=prasadanand412&style=flat-square&color=315649" alt="Profile views" />
+</p>
 
 ---
 
-## About
+## 01 — About
 
 I'm Prasad — a BTech AI/ML student in Pune and ML intern at Cubeage. I build end-to-end ML systems: data pipelines, models, APIs and the interfaces people actually use. My interests are document intelligence, computer vision and satellite imagery, and ML training tooling.
 
@@ -21,19 +19,19 @@ Most of my work lives in the boring half — schemas, evals, deployments, retrie
 
 ---
 
-## Featured work
+## 02 — Featured work
 
-- **[OilTrace](https://oiltrace.vercel.app)** — SAR oil-spill detection → drift backtracking → AIS vessel ranking. `PyTorch · FastAPI · Render`
-- **[BatchMargin](https://pypi.org/project/batchmargin/)** *(in development)* — PyTorch/CUDA training preflight: batch-size search within a VRAM budget, gradient audits, CI reports. `Python · PyTorch · CUDA`
+- **[OilTrace](https://oiltrace.vercel.app)** — SAR oil-spill detection → drift backtracking → AIS vessel ranking. `PyTorch · FastAPI · Render` · [Source](https://github.com/prasadanand412/oiltrace)
+- **[BatchMargin](https://pypi.org/project/batchmargin/)** *(in development)* — PyTorch/CUDA training preflight: batch-size search within a VRAM budget, gradient audits, CI reports. `Python · PyTorch · CUDA` · [Source](https://github.com/prasadanand412/batchmargin)
 - **[WellnessPlus](https://wellnesspluss.vercel.app)** — daily health signals and symptom-based predictions. `React · Supabase · Tailwind`
-- **[Blood Bank Management](https://blood-bank-management-system-xi-teal.vercel.app)** — donor, inventory and hospital-request system with transactional integrity. `FastAPI · PostgreSQL`
+- **[Blood Bank Management](https://blood-bank-management-system-xi-teal.vercel.app)** — donor, inventory and hospital-request system with transactional integrity. `FastAPI · PostgreSQL` · [Source](https://github.com/prasadanand412/blood-bank-management-system)
 - **[DocuSense](https://github.com/prasadanand412/DocuSense-document-extractor)** — long documents in, structured terms/clauses/risks out (local Qwen 2.5 + Gemini fallback). `Python · Ollama · Gemini`
 
 More case studies (with demos) at [prasadanand.in](https://www.prasadanand.in).
 
 ---
 
-## Tech stack
+## 03 — Tech stack
 
 - **Languages:** Python · C++ · TypeScript · JavaScript · SQL · Bash
 - **ML / Data:** PyTorch · CUDA · scikit-learn · pandas · NumPy · SciPy · Matplotlib · Plotly
@@ -42,7 +40,7 @@ More case studies (with demos) at [prasadanand.in](https://www.prasadanand.in).
 
 ---
 
-## Contributions
+## 04 — Contributions
 
 <p align="center">
   <picture>
@@ -53,7 +51,7 @@ More case studies (with demos) at [prasadanand.in](https://www.prasadanand.in).
 
 ---
 
-## Connect
+## 05 — Connect
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-prasadanand.in-315649?style=flat-square)](https://www.prasadanand.in)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/prasad-anand-b59218333)
