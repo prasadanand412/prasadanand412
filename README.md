@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/poster-v4.svg" alt="Prasad Anand — generative flow-field poster" width="100%" />
+  <img src="./assets/poster-v5.svg" alt="Prasad Anand — pixel mosaic wave poster" width="100%" />
 </p>
 
 <p align="center">
