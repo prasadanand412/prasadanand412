@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-COLS, ROWS = 110, 32
+COLS, ROWS = 120, 36
 CELL_W = 9.0
 LINE_H = 16
 X0 = (1200 - COLS * CELL_W) / 2
@@ -38,20 +38,32 @@ def ridge_row(u: float) -> float:
     )
 
 
-RAMP_CHARS = [".", ":", "+", "#", "%"]
-RAMP_COLORS = ["#223129", "#315649", "#5f7a6a", "#9db3a8", "#efeee3"]
+RAMP_CHARS = list(" .:-=+*#%@")
+RAMP_COLORS = ["#16211b", "#223129", "#2c4638", "#315649", "#46705c",
+               "#5f7a6a", "#7d9b84", "#9db3a8", "#c9d4c2", "#efeee3"]
 
-# mountain
+
+def back_ridge_row(u: float) -> float:
+    return 27 - 8 * math.exp(-(((u - 0.66) / 0.18) ** 2)) + math.sin(u * 17 + 2) * 0.6
+
+
+# mountain: background ridge first (depth layer), then main peak with facet jitter
 for r in range(ROWS):
     for c in range(COLS):
         u = c / COLS
         ridge = ridge_row(u)
+        back = back_ridge_row(u)
+        if back <= r < ridge:
+            depth = (r - back) / max(1.0, ROWS - back)
+            idx = max(0, min(9, int((1 - depth) * 6)))
+            set_px(c, r, RAMP_CHARS[idx], RAMP_COLORS[idx])
         if r >= ridge:
             depth = (r - ridge) / max(1.0, ROWS - ridge)
             if abs(u - 0.38) < 0.10 and (r - ridge) < 1.8:
                 set_px(c, r, "%", "#fffdf7")
             else:
-                idx = max(0, min(4, int((1 - depth) * 5)))
+                idx = int((1 - depth) * 10) + rng.choice([-1, 0, 0, 1])
+                idx = max(0, min(9, idx))
                 set_px(c, r, RAMP_CHARS[idx], RAMP_COLORS[idx])
 
 # sun disc (char aspect ~0.55 wide:1 tall, compensate in x)
@@ -60,10 +72,12 @@ for r in range(ROWS):
     for c in range(COLS):
         d = math.hypot((c - SCX) * 0.55, r - SCY)
         if d < SR:
-            if d < SR * 0.55:
-                set_px(c, r, "@", "#cf6a3d")
-            else:
+            if d < SR * 0.45:
+                set_px(c, r, "@", "#e07a4a")
+            elif d < SR * 0.75:
                 set_px(c, r, "#", "#b4552d")
+            else:
+                set_px(c, r, "+", "#8f3d22")
 
 # sakura branch + blossoms
 branch_pts = []
@@ -73,9 +87,9 @@ for i in range(41):
     y = 1.5 + t * 7.5 + math.sin(t * math.pi) * 1.5
     branch_pts.append((x, y))
     set_px(round(x), round(y), "=", "#8a6a52")
-PINKS = ["#e8a2b8", "#f2c4d4", "#d97b9c"]
+PINKS = ["#e8a2b8", "#f2c4d4", "#d97b9c", "#fff1f5"]
 for bx, by in branch_pts[::4]:
-    for _ in range(rng.randint(4, 7)):
+    for _ in range(rng.randint(7, 11)):
         set_px(
             round(bx + rng.uniform(-3, 3)),
             round(by + rng.uniform(-2, 2)),
@@ -84,10 +98,31 @@ for bx, by in branch_pts[::4]:
         )
 
 # birds
-for bx, by in [(58, 5), (64, 4), (70, 6)]:
+for bx, by in [(58, 5), (64, 4), (70, 6), (44, 8), (102, 7)]:
     set_px(bx, by, "~", "#9db3a8")
     set_px(bx + 1, by - 1, "^", "#9db3a8")
     set_px(bx + 2, by, "~", "#9db3a8")
+
+# sky specks (faint distant texture)
+for _ in range(70):
+    x, y = rng.randint(1, COLS - 2), rng.randint(0, ROWS - 10)
+    if grid[y][x] == (" ", None):
+        set_px(x, y, ".", "#5f7a6a")
+
+# foreground pines (triangle silhouettes with trunks)
+def pine(cx: int, base_row: int, hgt: int) -> None:
+    for i in range(hgt):
+        y = base_row - i
+        half = int(i * 0.9) + 1
+        for x in range(cx - half, cx + half + 1):
+            set_px(x, y, "^" if i < hgt - 1 else "*", "#9db3a8")
+    set_px(cx, base_row + 1, "|", "#8a6a52")
+    set_px(cx, base_row + 2, "|", "#8a6a52")
+
+
+pine(7, ROWS - 3, 6)
+pine(112, ROWS - 3, 5)
+pine(16, ROWS - 2, 4)
 
 FONT = {
     "P": ["####.", "#...#", "#...#", "####.", "#....", "#....", "#...."],
@@ -133,7 +168,7 @@ def row_text(cells) -> str:
 
 
 parts = [
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" '
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" '
     'aria-label="Prasad Anand — colored ASCII poster: Fuji, sun and sakura">',
     "<style>"
     ".fall{animation:fall linear infinite}"
@@ -146,7 +181,7 @@ parts = [
     ".sunring{transform-box:fill-box;transform-origin:center;animation:spin 44s linear infinite}"
     "@keyframes spin{to{transform:rotate(360deg)}}"
     "</style>",
-    '<rect width="1200" height="640" fill="#14201a"/>',
+    '<rect width="1200" height="760" fill="#14201a"/>',
     f'<circle cx="897" cy="158" r="118" fill="none" stroke="#aebfac" stroke-width="2" '
     'stroke-dasharray="3 10" opacity="0.5" class="sunring"/>',
 ]
@@ -164,7 +199,7 @@ for i, frow in enumerate(fig_rows):
         f'font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#efeee3">{escape(frow)}</text>'
     )
 # falling petal overlays (animated)
-for _ in range(18):
+for _ in range(26):
     x = X0 + rng.uniform(0, COLS * CELL_W)
     y = rng.uniform(20, 380)
     dur = rng.uniform(7, 13)
@@ -174,16 +209,16 @@ for _ in range(18):
     parts.append(
         f'<g class="fall" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s">'
         f'<text x="{x:.0f}" y="{y:.0f}" font-family="ui-monospace, Menlo, monospace" '
-        f'font-size="15" fill="{fill}" opacity="{opacity:.2f}">*</text></g>'
+        f'font-size="{rng.choice([13, 15, 17, 19])}" fill="{fill}" opacity="{opacity:.2f}">*</text></g>'
     )
 parts.append("</svg>")
 
-out = Path(__file__).with_name("poster-ascii.svg")
+out = Path(__file__).with_name("poster-ascii-v2.svg")
 out.write_text("\n".join(parts), encoding="utf-8")
 
 readme = Path(__file__).resolve().parent.parent / "README.md"
 text = readme.read_text(encoding="utf-8")
-img = '<p align="center">\n  <img src="./assets/poster-ascii.svg" alt="Prasad Anand — colored ASCII poster" width="100%" />\n</p>'
+img = '<p align="center">\n  <img src="./assets/poster-ascii-v2.svg" alt="Prasad Anand — colored ASCII poster" width="100%" />\n</p>'
 block = f"<!-- ascii-art:start -->\n{img}\n<!-- ascii-art:end -->"
 if "<!-- ascii-art:start -->" in text:
     text = re.sub(r"<!-- ascii-art:start -->.*?<!-- ascii-art:end -->", block, text, flags=re.S)
