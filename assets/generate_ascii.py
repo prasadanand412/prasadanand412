@@ -13,9 +13,9 @@ import re
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-COLS, ROWS = 120, 36
-CELL_W = 9.0
-LINE_H = 16
+COLS, ROWS = 100, 30
+CELL_W = 10.2
+LINE_H = 19
 X0 = (1200 - COLS * CELL_W) / 2
 Y0 = 30
 rng = random.Random(412)
@@ -67,7 +67,7 @@ for r in range(ROWS):
                 set_px(c, r, RAMP_CHARS[idx], RAMP_COLORS[idx])
 
 # sun disc (char aspect ~0.55 wide:1 tall, compensate in x)
-SCX, SCY, SR = 88, 8, 6.5
+SCX, SCY, SR = 74, 8, 8.0
 for r in range(ROWS):
     for c in range(COLS):
         d = math.hypot((c - SCX) * 0.55, r - SCY)
@@ -168,7 +168,7 @@ def row_text(cells) -> str:
 
 
 parts = [
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" '
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" '
     'aria-label="Prasad Anand — colored ASCII poster: Fuji, sun and sakura">',
     "<style>"
     ".fall{animation:fall linear infinite}"
@@ -181,22 +181,15 @@ parts = [
     ".sunring{transform-box:fill-box;transform-origin:center;animation:spin 44s linear infinite}"
     "@keyframes spin{to{transform:rotate(360deg)}}"
     "</style>",
-    '<rect width="1200" height="760" fill="#14201a"/>',
-    f'<circle cx="897" cy="158" r="118" fill="none" stroke="#aebfac" stroke-width="2" '
+    '<rect width="1200" height="620" fill="#14201a"/>',
+    f'<circle cx="845" cy="182" r="168" fill="none" stroke="#aebfac" stroke-width="2" '
     'stroke-dasharray="3 10" opacity="0.5" class="sunring"/>',
 ]
 for r in range(ROWS):
     y = Y0 + r * LINE_H
     parts.append(
         f'<text x="{X0:.0f}" y="{y}" xml:space="preserve" '
-        f'font-family="ui-monospace, Menlo, monospace" font-size="15">{row_text(grid[r])}</text>'
-    )
-fig_y0 = Y0 + ROWS * LINE_H + 18
-for i, frow in enumerate(fig_rows):
-    y = fig_y0 + i * LINE_H
-    parts.append(
-        f'<text x="{X0:.0f}" y="{y}" xml:space="preserve" '
-        f'font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#efeee3">{escape(frow)}</text>'
+        f'font-family="ui-monospace, Menlo, monospace" font-size="17">{row_text(grid[r])}</text>'
     )
 # falling petal overlays (animated)
 for _ in range(26):
@@ -213,12 +206,12 @@ for _ in range(26):
     )
 parts.append("</svg>")
 
-out = Path(__file__).with_name("poster-ascii-v2.svg")
+out = Path(__file__).with_name("poster-ascii-v3.svg")
 out.write_text("\n".join(parts), encoding="utf-8")
 
 readme = Path(__file__).resolve().parent.parent / "README.md"
 text = readme.read_text(encoding="utf-8")
-img = '<p align="center">\n  <img src="./assets/poster-ascii-v2.svg" alt="Prasad Anand — colored ASCII poster" width="100%" />\n</p>'
+img = '<p align="center">\n  <img src="./assets/poster-ascii-v3.svg" alt="Prasad Anand — colored ASCII poster" width="100%" />\n</p>'
 block = f"<!-- ascii-art:start -->\n{img}\n<!-- ascii-art:end -->"
 if "<!-- ascii-art:start -->" in text:
     text = re.sub(r"<!-- ascii-art:start -->.*?<!-- ascii-art:end -->", block, text, flags=re.S)
