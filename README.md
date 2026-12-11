@@ -1,6 +1,6 @@
 <!-- ascii-art:start -->
 <p align="center">
-  <img src="./assets/poster-ascii-block.svg" alt="Prasad Anand — block-print sakura poster" width="100%" />
+  <img src="./assets/poster-ascii-block-v2.svg" alt="Prasad Anand — block-print sakura poster" width="100%" />
 </p>
 <!-- ascii-art:end -->
 

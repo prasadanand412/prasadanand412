@@ -17,7 +17,7 @@ from PIL import Image, ImageFont
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent
-COLS = 150
+COLS = 112
 LINE_H = 16
 FONT_SIZE = 14
 
@@ -25,9 +25,9 @@ _font = ImageFont.truetype(r"C:\Windows\Fonts\consola.ttf", FONT_SIZE)
 CELL_W = _font.getlength("M")
 BLOCKS = ["█", "▓", "▒", "░"]
 MASK = [1.0, 0.72, 0.48, 0.25]
-INK = (0.025, 0.09, 0.14)
-MID = (0.11, 0.48, 0.55)
-LIT = (0.93, 0.88, 0.72)
+INK = (0.09, 0.055, 0.13)
+MID = (0.52, 0.29, 0.35)
+LIT = (0.99, 0.82, 0.60)
 
 
 def smoothstep(a, b, x):
@@ -51,7 +51,7 @@ def frame_cells(path: Path, rows: int):
             lum = post[0] * 0.299 + post[1] * 0.587 + post[2] * 0.114
             duo = mix3(INK, MID, smoothstep(0.05, 0.6, lum))
             duo = mix3(duo, LIT, smoothstep(0.55, 1.0, lum))
-            col = mix3(post, duo, 0.72)
+            col = mix3(post, duo, 0.55)
             level = max(0, min(3, int(lum * 4)))
             factor = 0.42 + 0.58 * (0.55 + 0.75 * MASK[level])
             rgb = tuple(max(0, min(255, int(v * factor * 255))) for v in col)
@@ -111,12 +111,12 @@ def main():
         parts.append("</g>")
     parts.append("</svg>")
 
-    out = HERE / "poster-ascii-block.svg"
+    out = HERE / "poster-ascii-block-v2.svg"
     out.write_text("\n".join(parts), encoding="utf-8")
 
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
-    img = '<p align="center">\n  <img src="./assets/poster-ascii-block.svg" alt="Prasad Anand — block-print sakura poster" width="100%" />\n</p>'
+    img = '<p align="center">\n  <img src="./assets/poster-ascii-block-v2.svg" alt="Prasad Anand — block-print sakura poster" width="100%" />\n</p>'
     block = f"<!-- ascii-art:start -->\n{img}\n<!-- ascii-art:end -->"
     if "<!-- ascii-art:start -->" in text:
         text = re.sub(r"<!-- ascii-art:start -->.*?<!-- ascii-art:end -->", block, text, flags=re.S)
