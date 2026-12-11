@@ -1,14 +1,11 @@
-"""Generate the block-print ASCII black-hole poster and splice it into README.md.
+"""Generate the colored ASCII profile poster (SVG) and splice it into README.md.
 
-Style follows the portfolio v30 block-print shader (see portfolio
-to-be-integrated/src/main.js): luminance quantized to the four shade
-glyphs █▓▒░, posterized color mixed toward a duotone grade. Two grades
-(teal A / dusk B) crossfade via CSS animation, with a slow print drift.
-Scene: procedural black hole — round shadow, photon ring, thin inclined
-disk with lensed top arc. Deterministic (seed 618).
+Same scene as the monochrome version (Fuji + sun + sakura branch + figlet
+name), but every character carries a palette color and a few petals fall
+via CSS animation inside the SVG. Deterministic (seed 412).
 
 Run: python assets/generate_ascii.py
-Regenerates assets/poster-blockbh.svg and refreshes the marked block in README.md.
+Regenerates assets/poster-ascii.svg and refreshes the marked block in README.md.
 """
 import math
 import random
@@ -16,209 +13,220 @@ import re
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from PIL import ImageFont
+COLS, ROWS = 100, 30
+CELL_W = 10.2
+LINE_H = 19
+X0 = (1200 - COLS * CELL_W) / 2
+Y0 = 30
+rng = random.Random(412)
 
-HERE = Path(__file__).parent
-ROOT = HERE.parent
-COLS, ROWS = 112, 48
-FS = 14
-LINE_H = 11.5
-
-_font = ImageFont.truetype(r"C:\Windows\Fonts\consola.ttf", FS)
-CELL_W = _font.getlength("M")
-W = int(COLS * CELL_W) + 20
-H = ROWS * LINE_H + 20
-
-CX, CY = W / 2 + 40, H * 0.46
-R = 150.0
-TILT = -0.13
-rng = random.Random(618)
-STARS = {(rng.randrange(COLS), rng.randrange(ROWS)) for _ in range(260)}
+# grid[y][x] = (char, color) ; color None -> space
+grid: list[list[tuple[str, str | None]]] = [[(" ", None)] * COLS for _ in range(ROWS)]
 
 
-class Noise:
-    def __init__(self, seed, gw, gh):
-        r = random.Random(seed)
-        self.gw, self.gh = gw, gh
-        self.v = [[r.random() for _ in range(gw)] for _ in range(gh)]
-
-    def sample(self, u, v):
-        gx = min(max(u, 0.0), 1.0) * (self.gw - 1)
-        gy = min(max(v, 0.0), 1.0) * (self.gh - 1)
-        x0, y0 = int(gx), int(gy)
-        fx, fy = gx - x0, gy - y0
-        sx = fx * fx * (3 - 2 * fx)
-        sy = fy * fy * (3 - 2 * fy)
-        x1, y1 = min(x0 + 1, self.gw - 1), min(y0 + 1, self.gh - 1)
-        a, b = self.v[y0][x0], self.v[y0][x1]
-        c, d = self.v[y1][x0], self.v[y1][x1]
-        top = a + (b - a) * sx
-        bot = c + (d - c) * sx
-        return top + (bot - top) * sy
+def set_px(x: int, y: int, ch: str, color: str) -> None:
+    if 0 <= x < COLS and 0 <= y < ROWS:
+        grid[y][x] = (ch, color)
 
 
-TURB = [(Noise(501, 16, 10), 0.55), (Noise(502, 32, 20), 0.3), (Noise(503, 64, 40), 0.15)]
-
-
-def turbulence(u, v):
-    total, norm = 0.0, 0.0
-    for noise, amp in TURB:
-        total += amp * noise.sample(u, v)
-        norm += amp
-    return total / norm
-
-
-def lerp(a, b, t):
-    return tuple(a[i] * (1 - t) + b[i] * t for i in range(3))
-
-
-def field(px, py):
-    """(brightness, rgb color) of the scene at pixel (px, py)."""
-    dx, dy = px - CX, py - CY
-    rr = math.hypot(dx, dy)
-    ct, st = math.cos(TILT), math.sin(TILT)
-    u = dx * ct + dy * st
-    v = -dx * st + dy * ct
-    re = math.hypot(u, v / 0.34)
-    ang = math.atan2(v / 0.34, u)
-
-    b, color = 0.0, (0.0, 0.0, 0.0)
-
-    # accretion disk: thin band around the tilted plane, turbulent streaks
-    if R * 1.05 < re < R * 4.2:
-        sig_v = R * 0.20 + abs(u) * 0.10
-        band = math.exp(-((v / sig_v) ** 2))
-        turb = turbulence((u / 700) + 0.5, (v / 240) + 0.5)
-        streak = 0.62 + 0.38 * math.sin(ang * 22 - re * 0.055 + turb * 9.0)
-        streak *= 0.8 + 0.4 * turb
-        fall = (R * 1.05 / re) ** 1.15
-        dop = 1.0 + 0.7 * max(-1.0, min(1.0, -u / max(re, 1)))
-        front = 1.15 if dy > 0 else 0.9
-        db = band * fall * streak * dop * front * 2.2
-        if db > b:
-            b = db
-            t = max(0.0, min(1.0, (re / R - 1.05) / 2.4))
-            if t < 0.5:
-                color = lerp((1.0, 0.95, 0.84), (0.91, 0.63, 0.30), t * 2)
-            else:
-                color = lerp((0.91, 0.63, 0.30), (0.47, 0.20, 0.11), (t - 0.5) * 2)
-
-    # photon ring: circular, brightest on top
-    ring = math.exp(-(((rr - R * 1.09) / (R * 0.15)) ** 2))
-    rb = ring * (0.8 + 1.1 * max(0.0, -dy / max(rr, 1)))
-    if rb > b:
-        b = rb
-        color = (1.0, 0.95, 0.82)
-
-    # lensed far-side arc over the top
-    arc_r = math.hypot(dx, dy / 0.55)
-    arc_ang = math.atan2(dy / 0.55, dx)
-    arc = math.exp(-(((arc_r - R * 1.34) / (R * 0.09)) ** 2))
-    arc *= 0.25 + 0.75 * abs(math.sin(arc_ang)) ** 8
-    if arc * 1.3 > b and dy < R * 0.4:
-        b = arc * 1.3
-        color = (0.97, 0.84, 0.63)
-
-    # faint warm halo
-    halo = 0.07 * math.exp(-(((rr - R * 1.15) / (R * 1.7)) ** 2))
-    if halo > b:
-        b = halo
-        color = (0.82, 0.75, 0.63)
-
-    # shadow interior: black except the front disk band crossing it
-    front_disk = dy > 0 and abs(v) < R * 0.30 and abs(u) > R * 0.7
-    if rr < R * 0.98 and not front_disk:
-        b *= 0.03
-    return b, color
-
-
-BLOCKS = ["█", "▓", "▒", "░"]
-MASK = [1.0, 0.72, 0.48, 0.25]
-GRADES = {
-    "A": ((0.025, 0.09, 0.14), (0.11, 0.48, 0.55), (0.93, 0.88, 0.72), "#061724"),
-    "B": ((0.09, 0.055, 0.13), (0.52, 0.29, 0.35), (0.99, 0.82, 0.60), "#170e21"),
-}
-
-
-def smoothstep(a, b, x):
-    t = max(0.0, min(1.0, (x - a) / (b - a)))
-    return t * t * (3 - 2 * t)
-
-
-def shader_cell(px, py, grade):
-    ink, mid, lit, _bg = GRADES[grade]
-    b, color = field(px, py)
-    post = tuple(min(1.0, max(0.0, math.floor(v * 6 + 0.5) / 6)) for v in color)
-    lum = post[0] * 0.299 + post[1] * 0.587 + post[2] * 0.114
-    duo = lerp(ink, mid, smoothstep(0.05, 0.6, lum))
-    duo = lerp(duo, lit, smoothstep(0.55, 1.0, lum))
-    col = lerp(post, duo, 0.72)
-    level = max(0, min(3, int(lum * 4)))
-    factor = 0.42 + 0.58 * (0.55 + 0.75 * MASK[level])
-    factor = min(1.0, factor)
-    rgb = tuple(max(0, min(255, int(v * factor * 255))) for v in col)
-    return BLOCKS[level], rgb, lum
-
-
-def runs(cells):
-    out, cur, cur_col = [], [], None
-    for ch, col in cells:
-        if col != cur_col:
-            if cur:
-                out.append((cur_col, "".join(cur)))
-            cur, cur_col = [ch], col
-        else:
-            cur.append(ch)
-    if cur:
-        out.append((cur_col, "".join(cur)))
-    return "".join(
-        f'<tspan fill="#{c[0]:02x}{c[1]:02x}{c[2]:02x}">{escape(t)}</tspan>' for c, t in out
+def ridge_row(u: float) -> float:
+    return (
+        24
+        - 13 * math.exp(-(((u - 0.38) / 0.20) ** 2))
+        - 3.5 * math.exp(-(((u - 0.64) / 0.30) ** 2))
+        + math.sin(u * 21) * 0.7
     )
 
 
-parts = [
-    f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" '
-    'aria-label="Prasad Anand — block-print black hole poster">',
-    "<style>"
-    ".grpA,.grpB{animation:grade 16s linear infinite}"
-    ".grpB{animation-delay:-8s}"
-    "@keyframes grade{0%,49%{opacity:1}50%,99%{opacity:0}100%{opacity:1}}"
-    ".drift{animation:drift 18s ease-in-out infinite alternate}"
-    "@keyframes drift{from{transform:translate(-4px,2px)}to{transform:translate(4px,-2px)}}"
-    "</style>",
-    f'<rect width="{W}" height="{H}" fill="#061724"/>',
-    '<g class="drift">',
-]
-for grade in ("A", "B"):
-    bg = GRADES[grade][3]
-    parts.append(f'<g class="grp{grade}"><rect width="{W}" height="{H}" fill="{bg}"/>')
-    for r in range(ROWS):
-        y = 10 + (r + 1) * LINE_H
-        cells = []
-        for c in range(COLS):
-            px = 10 + c * CELL_W + CELL_W / 2
-            py = 10 + r * LINE_H + LINE_H / 2
-            ch, rgb, lum = shader_cell(px, py, grade)
-            if (c, r) in STARS and lum < 0.05:
-                ch, rgb = "░", (140, 160, 190)
-            cells.append((ch, rgb))
-        parts.append(
-            f'<text x="10" y="{y}" xml:space="preserve" '
-            f'font-family="ui-monospace, Menlo, monospace" font-size="{FS}">{runs(cells)}</text>'
-        )
-    parts.append("</g>")
-parts.append("</g></svg>")
+RAMP_CHARS = list(" .:-=+*#%@")
+RAMP_COLORS = ["#16211b", "#223129", "#2c4638", "#315649", "#46705c",
+               "#5f7a6a", "#7d9b84", "#9db3a8", "#c9d4c2", "#efeee3"]
 
-out = HERE / "poster-blockbh-v3.svg"
+
+def back_ridge_row(u: float) -> float:
+    return 27 - 8 * math.exp(-(((u - 0.66) / 0.18) ** 2)) + math.sin(u * 17 + 2) * 0.6
+
+
+# mountain: background ridge first (depth layer), then main peak with facet jitter
+for r in range(ROWS):
+    for c in range(COLS):
+        u = c / COLS
+        ridge = ridge_row(u)
+        back = back_ridge_row(u)
+        if back <= r < ridge:
+            depth = (r - back) / max(1.0, ROWS - back)
+            idx = max(0, min(9, int((1 - depth) * 6)))
+            set_px(c, r, RAMP_CHARS[idx], RAMP_COLORS[idx])
+        if r >= ridge:
+            depth = (r - ridge) / max(1.0, ROWS - ridge)
+            if abs(u - 0.38) < 0.10 and (r - ridge) < 1.8:
+                set_px(c, r, "%", "#fffdf7")
+            else:
+                idx = int((1 - depth) * 10) + rng.choice([-1, 0, 0, 1])
+                idx = max(0, min(9, idx))
+                set_px(c, r, RAMP_CHARS[idx], RAMP_COLORS[idx])
+
+# sun disc (char aspect ~0.55 wide:1 tall, compensate in x)
+SCX, SCY, SR = 74, 8, 8.0
+for r in range(ROWS):
+    for c in range(COLS):
+        d = math.hypot((c - SCX) * 0.55, r - SCY)
+        if d < SR:
+            if d < SR * 0.45:
+                set_px(c, r, "@", "#e07a4a")
+            elif d < SR * 0.75:
+                set_px(c, r, "#", "#b4552d")
+            else:
+                set_px(c, r, "+", "#8f3d22")
+
+# sakura branch + blossoms
+branch_pts = []
+for i in range(41):
+    t = i / 40
+    x = 2 + t * 46
+    y = 1.5 + t * 7.5 + math.sin(t * math.pi) * 1.5
+    branch_pts.append((x, y))
+    set_px(round(x), round(y), "=", "#8a6a52")
+PINKS = ["#e8a2b8", "#f2c4d4", "#d97b9c", "#fff1f5"]
+for bx, by in branch_pts[::4]:
+    for _ in range(rng.randint(7, 11)):
+        set_px(
+            round(bx + rng.uniform(-3, 3)),
+            round(by + rng.uniform(-2, 2)),
+            rng.choice("*o"),
+            rng.choice(PINKS),
+        )
+
+# birds
+for bx, by in [(58, 5), (64, 4), (70, 6), (44, 8), (102, 7)]:
+    set_px(bx, by, "~", "#9db3a8")
+    set_px(bx + 1, by - 1, "^", "#9db3a8")
+    set_px(bx + 2, by, "~", "#9db3a8")
+
+# sky specks (faint distant texture)
+for _ in range(70):
+    x, y = rng.randint(1, COLS - 2), rng.randint(0, ROWS - 10)
+    if grid[y][x] == (" ", None):
+        set_px(x, y, ".", "#5f7a6a")
+
+# foreground pines (triangle silhouettes with trunks)
+def pine(cx: int, base_row: int, hgt: int) -> None:
+    for i in range(hgt):
+        y = base_row - i
+        half = int(i * 0.9) + 1
+        for x in range(cx - half, cx + half + 1):
+            set_px(x, y, "^" if i < hgt - 1 else "*", "#9db3a8")
+    set_px(cx, base_row + 1, "|", "#8a6a52")
+    set_px(cx, base_row + 2, "|", "#8a6a52")
+
+
+pine(7, ROWS - 3, 6)
+pine(112, ROWS - 3, 5)
+pine(16, ROWS - 2, 4)
+
+FONT = {
+    "P": ["####.", "#...#", "#...#", "####.", "#....", "#....", "#...."],
+    "R": ["####.", "#...#", "#...#", "####.", "#.#..", "#..#.", "#...#"],
+    "A": [".###.", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"],
+    "S": [".####", "#....", "#....", ".###.", "....#", "....#", "####."],
+    "D": ["####.", "#...#", "#...#", "#...#", "#...#", "#...#", "####."],
+    "N": ["#...#", "##..#", "#.#.#", "#..##", "#...#", "#...#", "#...#"],
+    "M": ["#...#", "##.##", "#.#.#", "#.#.#", "#...#", "#...#", "#...#"],
+    "E": ["#####", "#....", "#....", "####.", "#....", "#....", "#####"],
+    " ": ["..", "..", "..", "..", "..", "..", ".."],
+}
+name = "PRASAD ANAND"
+fig_w = sum(len(FONT[ch][0]) + 1 for ch in name) - 1
+fig_rows = []
+pad = " " * max(0, (COLS - fig_w) // 2)
+for r in range(7):
+    fig_rows.append(pad + " ".join(FONT[ch][r] for ch in name))
+
+
+def row_text(cells) -> str:
+    tspans = []
+    run_ch: list[str] = []
+    run_color: str | None = None
+
+    def flush():
+        nonlocal run_ch, run_color
+        if run_ch:
+            txt = escape("".join(run_ch))
+            if run_color:
+                tspans.append(f'<tspan fill="{run_color}">{txt}</tspan>')
+            else:
+                tspans.append(f"<tspan>{txt}</tspan>")
+            run_ch = []
+
+    for ch, color in cells:
+        if color != run_color:
+            flush()
+            run_color = color
+        run_ch.append(ch)
+    flush()
+    return "".join(tspans)
+
+
+parts = [
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" '
+    'aria-label="Prasad Anand — colored ASCII poster: Fuji, sun and sakura">',
+    "<style>"
+    ".fall{animation:fall linear infinite}"
+    "@keyframes fall{"
+    "0%{transform:translate(0,-60px) rotate(0deg)}"
+    "25%{transform:translate(14px,40px) rotate(50deg)}"
+    "50%{transform:translate(-10px,150px) rotate(-35deg)}"
+    "75%{transform:translate(12px,260px) rotate(70deg)}"
+    "100%{transform:translate(0,380px) rotate(120deg)}}"
+    ".sunring{transform-box:fill-box;transform-origin:center;animation:spin 44s linear infinite}"
+    "@keyframes spin{to{transform:rotate(360deg)}}"
+    ".tw{animation:tw 2.6s ease-in-out infinite alternate}"
+    "@keyframes tw{from{opacity:.25}to{opacity:1}}"
+    "</style>",
+    '<rect width="1200" height="620" fill="#14201a"/>',
+    f'<circle cx="845" cy="182" r="168" fill="none" stroke="#aebfac" stroke-width="2" '
+    'stroke-dasharray="3 10" opacity="0.5" class="sunring"/>',
+]
+for r in range(ROWS):
+    y = Y0 + r * LINE_H
+    parts.append(
+        f'<text x="{X0:.0f}" y="{y}" xml:space="preserve" '
+        f'font-family="ui-monospace, Menlo, monospace" font-size="17">{row_text(grid[r])}</text>'
+    )
+# falling petal overlays (animated)
+for _ in range(34):
+    x = X0 + rng.uniform(0, COLS * CELL_W)
+    y = rng.uniform(20, 380)
+    dur = rng.uniform(7, 13)
+    delay = -rng.uniform(0, 12)
+    fill = rng.choice(PINKS)
+    opacity = rng.uniform(0.55, 0.95)
+    parts.append(
+        f'<g class="fall" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s">'
+        f'<text x="{x:.0f}" y="{y:.0f}" font-family="ui-monospace, Menlo, monospace" '
+        f'font-size="{rng.choice([13, 15, 17, 19])}" fill="{fill}" opacity="{opacity:.2f}">*</text></g>'
+    )
+# twinkling star overlays (animated)
+for _ in range(24):
+    x = X0 + rng.uniform(0, COLS * CELL_W)
+    y = rng.uniform(24, 300)
+    delay = -rng.uniform(0, 2.6)
+    parts.append(
+        f'<text class="tw" x="{x:.0f}" y="{y:.0f}" font-family="ui-monospace, Menlo, monospace" '
+        f'font-size="13" fill="#dfe8ff" style="animation-delay:{delay:.1f}s">*</text>'
+    )
+parts.append("</svg>")
+
+out = Path(__file__).with_name("poster-ascii-anim.svg")
 out.write_text("\n".join(parts), encoding="utf-8")
 
-readme = ROOT / "README.md"
+readme = Path(__file__).resolve().parent.parent / "README.md"
 text = readme.read_text(encoding="utf-8")
-img = '<p align="center">\n  <img src="./assets/poster-blockbh-v3.svg" alt="Prasad Anand — block-print black hole poster" width="100%" />\n</p>'
+img = '<p align="center">\n  <img src="./assets/poster-ascii-anim.svg" alt="Prasad Anand — animated ASCII poster" width="100%" />\n</p>'
 block = f"<!-- ascii-art:start -->\n{img}\n<!-- ascii-art:end -->"
 if "<!-- ascii-art:start -->" in text:
     text = re.sub(r"<!-- ascii-art:start -->.*?<!-- ascii-art:end -->", block, text, flags=re.S)
 else:
     text = re.sub(r"```text\n.*?```", block, text, count=1, flags=re.S)
 readme.write_text(text, encoding="utf-8")
-print(f"wrote {out} ({out.stat().st_size} bytes, {COLS}x{ROWS}) and spliced README.md")
+print(f"wrote {out} ({out.stat().st_size} bytes) and spliced README.md")

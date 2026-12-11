@@ -1,6 +1,6 @@
 <!-- ascii-art:start -->
 <p align="center">
-  <img src="./assets/poster-blockbh-v3.svg" alt="Prasad Anand — block-print black hole poster" width="100%" />
+  <img src="./assets/poster-ascii-anim.svg" alt="Prasad Anand — animated ASCII poster" width="100%" />
 </p>
 <!-- ascii-art:end -->
 
