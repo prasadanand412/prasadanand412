@@ -1,6 +1,6 @@
 """Generate the profile banner: procedural contour waves + sun over a cream band.
 
-Run: python assets/generate_banner.py  (regenerates assets/banner.svg)
+Run: python assets/generate_banner.py  (regenerates assets/poster.svg)
 """
 import math
 from pathlib import Path
@@ -58,6 +58,6 @@ parts.append(
 )
 parts.append("</svg>")
 
-out = Path(__file__).with_name("banner.svg")
+out = Path(__file__).with_name("poster.svg")
 out.write_text("\n".join(parts), encoding="utf-8")
 print(f"wrote {out} ({out.stat().st_size} bytes)")
