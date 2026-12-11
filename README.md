@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/poster-v5.svg" alt="Prasad Anand — pixel mosaic wave poster" width="100%" />
+  <img src="./assets/poster-v6.svg" alt="Prasad Anand — sakura poster" width="100%" />
 </p>
 
 <p align="center">
