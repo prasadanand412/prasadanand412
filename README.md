@@ -24,12 +24,12 @@ Most of my work lives in the boring half — schemas, evals, deployments, retrie
 ## Featured work
 
 <p align="center">
-  <a href="https://github.com/prasadanand412/oiltrace"><img src="https://github-readme-stats.vercel.app/api/pin/?username=prasadanand412&repo=oiltrace&bg_color=f5f3eb&title_color=315649&text_color=202c26&icon_color=315649&border_color=cdcec1&show_owner=false" alt="OilTrace repository card" /></a>
-  <a href="https://github.com/prasadanand412/batchmargin"><img src="https://github-readme-stats.vercel.app/api/pin/?username=prasadanand412&repo=batchmargin&bg_color=f5f3eb&title_color=315649&text_color=202c26&icon_color=315649&border_color=cdcec1&show_owner=false" alt="BatchMargin repository card" /></a>
+  <a href="https://github.com/prasadanand412/oiltrace"><img src="https://github-readme-stats.vercel.app/api/pin/?username=prasadanand412&repo=oiltrace&bg_color=1a221e&title_color=aebfac&text_color=efeee3&icon_color=aebfac&border_color=404c43&show_owner=false" alt="OilTrace repository card" /></a>
+  <a href="https://github.com/prasadanand412/batchmargin"><img src="https://github-readme-stats.vercel.app/api/pin/?username=prasadanand412&repo=batchmargin&bg_color=1a221e&title_color=aebfac&text_color=efeee3&icon_color=aebfac&border_color=404c43&show_owner=false" alt="BatchMargin repository card" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/prasadanand412/blood-bank-management-system"><img src="https://github-readme-stats.vercel.app/api/pin/?username=prasadanand412&repo=blood-bank-management-system&bg_color=f5f3eb&title_color=315649&text_color=202c26&icon_color=315649&border_color=cdcec1&show_owner=false" alt="Blood Bank Management repository card" /></a>
-  <a href="https://github.com/prasadanand412/DocuSense-document-extractor"><img src="https://github-readme-stats.vercel.app/api/pin/?username=prasadanand412&repo=DocuSense-document-extractor&bg_color=f5f3eb&title_color=315649&text_color=202c26&icon_color=315649&border_color=cdcec1&show_owner=false" alt="DocuSense repository card" /></a>
+  <a href="https://github.com/prasadanand412/blood-bank-management-system"><img src="https://github-readme-stats.vercel.app/api/pin/?username=prasadanand412&repo=blood-bank-management-system&bg_color=1a221e&title_color=aebfac&text_color=efeee3&icon_color=aebfac&border_color=404c43&show_owner=false" alt="Blood Bank Management repository card" /></a>
+  <a href="https://github.com/prasadanand412/DocuSense-document-extractor"><img src="https://github-readme-stats.vercel.app/api/pin/?username=prasadanand412&repo=DocuSense-document-extractor&bg_color=1a221e&title_color=aebfac&text_color=efeee3&icon_color=aebfac&border_color=404c43&show_owner=false" alt="DocuSense repository card" /></a>
 </p>
 
 - **[OilTrace](https://oiltrace.vercel.app)** — SAR oil-spill detection → drift backtracking → AIS vessel ranking. `PyTorch · FastAPI · Render`
@@ -53,13 +53,16 @@ More case studies (with demos) at [prasadanand.in](https://www.prasadanand.in).
 
 ## GitHub stats
 
-![](https://github-readme-stats.vercel.app/api?username=prasadanand412&theme=transparent&hide_border=true&include_all_commits=false&count_private=false)<br/>
-![](https://nirzak-streak-stats.vercel.app/?user=prasadanand412&theme=transparent&hide_border=true)<br/>
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=prasadanand412&theme=transparent&hide_border=true&include_all_commits=false&count_private=false&layout=compact)<br/>
-![](https://github-readme-activity-graph.vercel.app/graph?username=prasadanand412&custom_title=Contribution%20activity&bg_color=transparent&color=202c26&line=315649&point=315649&hide_border=true&area=false)
+![](https://github-readme-stats.vercel.app/api?username=prasadanand412&hide_border=true&include_all_commits=false&count_private=false&title_color=aebfac&text_color=efeee3&icon_color=aebfac&bg_color=1a221e&border_color=404c43)<br/>
+![](https://nirzak-streak-stats.vercel.app/?user=prasadanand412&theme=dark&hide_border=true&background=1a221e&border=404c43&currStreakLabel=aebfac)<br/>
+![](https://github-readme-stats.vercel.app/api/top-langs/?username=prasadanand412&hide_border=true&include_all_commits=false&count_private=false&layout=compact&title_color=aebfac&text_color=efeee3&bg_color=1a221e&border_color=404c43)<br/>
+![](https://github-readme-activity-graph.vercel.app/graph?username=prasadanand412&custom_title=Contribution%20activity&bg_color=1a221e&color=efeee3&line=aebfac&point=aebfac&border_color=404c43&hide_border=true&area=false)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/prasadanand412/prasadanand412/output/snake.svg" alt="Contribution snake eating the contribution graph" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/prasadanand412/prasadanand412/output/snake.svg" />
+    <img src="https://raw.githubusercontent.com/prasadanand412/prasadanand412/output/snake-light.svg" alt="Contribution snake eating the contribution graph" />
+  </picture>
 </p>
 
 ---
