@@ -22,7 +22,7 @@ HERE = Path(__file__).parent
 ROOT = HERE.parent
 COLS, ROWS = 112, 48
 FS = 14
-LINE_H = 16
+LINE_H = 11.5
 
 _font = ImageFont.truetype(r"C:\Windows\Fonts\consola.ttf", FS)
 CELL_W = _font.getlength("M")
@@ -209,12 +209,12 @@ for grade in ("A", "B"):
     parts.append("</g>")
 parts.append("</g></svg>")
 
-out = HERE / "poster-blockbh-v2.svg"
+out = HERE / "poster-blockbh-v3.svg"
 out.write_text("\n".join(parts), encoding="utf-8")
 
 readme = ROOT / "README.md"
 text = readme.read_text(encoding="utf-8")
-img = '<p align="center">\n  <img src="./assets/poster-blockbh-v2.svg" alt="Prasad Anand — block-print black hole poster" width="100%" />\n</p>'
+img = '<p align="center">\n  <img src="./assets/poster-blockbh-v3.svg" alt="Prasad Anand — block-print black hole poster" width="100%" />\n</p>'
 block = f"<!-- ascii-art:start -->\n{img}\n<!-- ascii-art:end -->"
 if "<!-- ascii-art:start -->" in text:
     text = re.sub(r"<!-- ascii-art:start -->.*?<!-- ascii-art:end -->", block, text, flags=re.S)
