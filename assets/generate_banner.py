@@ -1,7 +1,7 @@
-"""Generate the profile poster: sakura branch, falling petals, Mt Fuji.
+"""Generate the profile poster: faceted Fuji terrain, sun, sakura foreground.
 
 Deterministic (seed 412). Run: python assets/generate_banner.py
-Regenerates assets/poster-v6.svg. Falling petals use CSS animation inside
+Regenerates assets/poster-v7.svg. Falling petals use CSS animation inside
 the SVG, so the artwork drifts when rendered as an <img> (GitHub included).
 """
 import math
@@ -13,25 +13,34 @@ BAND_Y = 302
 rng = random.Random(412)
 
 PETAL = "M0,-14 C5,-9 8,-3 7,3 C6,8 3,12 0,9 C-3,12 -6,8 -7,3 C-8,-3 -5,-9 0,-14 Z"
-PINKS = ["#e8a2b8", "#f2c4d4", "#d97b9c", "#f7d3df"]
+PINKS = ["#e8a2b8", "#f2c4d4", "#d97b9c", "#f7d3df", "#efa8c0"]
+RAMP = ["#1d2b24", "#24382e", "#315649", "#46705c", "#5f7a6a", "#7d9b84", "#9db3a8", "#c9d4c2"]
+SNOW = ["#fffdf7", "#f1ead8", "#e3ddc8"]
 
 
-def flower(cx: int, cy: int, scale: float) -> str:
+def ridge_y(x: float) -> float:
+    peak = 150 * math.exp(-(((x - 700) / 360) ** 2))
+    shoulder = 44 * math.exp(-(((x - 238) / 230) ** 2))
+    wobble = 26 * math.sin(x * 0.004 + 1.7) + 16 * math.sin(x * 0.011 + 0.4)
+    return max(118, BAND_Y - peak - shoulder - wobble)
+
+
+def flower(cx: float, cy: float, scale: float) -> str:
     petals = []
     for k in range(5):
         ang = k * 72 + rng.uniform(-8, 8)
         fill = PINKS[rng.randrange(len(PINKS))]
         petals.append(
-            f'<use href="#ptl" transform="translate({cx} {cy}) rotate({ang:.0f}) '
+            f'<use href="#ptl" transform="translate({cx:.0f} {cy:.0f}) rotate({ang:.0f}) '
             f'scale({scale:.2f})" fill="{fill}"/>'
         )
-    petals.append(f'<circle cx="{cx}" cy="{cy}" r="{3.2 * scale:.1f}" fill="#b4552d"/>')
+    petals.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{3.2 * scale:.1f}" fill="#b4552d"/>')
     return "".join(petals)
 
 
 parts = [
     f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" '
-    'aria-label="Prasad Anand — sakura poster">',
+    'aria-label="Prasad Anand — sakura poster over a faceted Mt Fuji">',
     "<style>"
     ".fall{animation:fall linear infinite}"
     "@keyframes fall{"
@@ -45,42 +54,88 @@ parts = [
     f'<path id="ptl" d="{PETAL}"/>',
     "</defs>",
     f'<rect width="{W}" height="{BAND_Y}" fill="#f7f1e8"/>',
-    # Mt Fuji silhouette + snowcap, sitting on the horizon
-    '<path d="M240,302 Q430,190 560,138 Q640,104 700,104 Q760,104 840,138 Q970,190 1160,302 Z" fill="#5f7a8a"/>',
-    '<path d="M560,138 Q640,104 700,104 Q760,104 840,138 L796,166 Q736,146 700,158 Q664,146 604,166 Z" fill="#fffdf7"/>',
+    # flat cloud bands advecting left-of-sun
+    '<g fill="#fffdf7" opacity="0.65">'
+    '<rect x="60" y="52" width="300" height="14" rx="7"/>'
+    '<rect x="150" y="84" width="210" height="11" rx="5.5"/>'
+    '<rect x="40" y="112" width="170" height="9" rx="4.5"/></g>',
+    # sun
+    '<circle cx="1180" cy="150" r="112" fill="#b4552d"/>',
+    '<circle cx="1180" cy="150" r="68" fill="#cf6a3d"/>',
 ]
 
-# sakura branch from top-left, with blossom clusters along it
+# faceted terrain: jittered grid triangulated, colored by elevation + facet jitter
+COLS, ROWS = 36, 7
+xs = [i * (W / (COLS - 1)) for i in range(COLS)]
+grid: list[list[tuple[float, float]]] = []
+for j in range(ROWS):
+    row_pts = []
+    for i, x in enumerate(xs):
+        top = ridge_y(x)
+        y = top + (BAND_Y - top) * (j / (ROWS - 1))
+        if 0 < i < COLS - 1 and 0 < j < ROWS - 1:
+            y += rng.uniform(-5, 5)
+        row_pts.append((x, y))
+    grid.append(row_pts)
+
+for j in range(ROWS - 1):
+    for i in range(COLS - 1):
+        a, b = grid[j][i], grid[j][i + 1]
+        c, d = grid[j + 1][i], grid[j + 1][i + 1]
+        for tri in ((a, b, c), (b, d, c)):
+            cx = sum(p[0] for p in tri) / 3
+            cy = sum(p[1] for p in tri) / 3
+            snow = cy < ridge_y(cx) + 24
+            if snow:
+                color = SNOW[rng.randrange(len(SNOW))]
+            else:
+                t = 1 - (j / (ROWS - 1))  # 1 at ridge, 0 at base
+                idx = max(0, min(len(RAMP) - 1, int(t * len(RAMP)) + rng.choice([-1, 0, 0, 1])))
+                color = RAMP[idx]
+            pts = " ".join(f"{px:.0f},{py:.0f}" for px, py in tri)
+            parts.append(f'<polygon points="{pts}" fill="{color}"/>')
+
+# sakura branch sweeping across the top-left foreground
 parts.append(
-    '<path d="M-10,36 C150,30 320,58 470,118" fill="none" stroke="#4a3428" '
-    'stroke-width="13" stroke-linecap="round"/>'
+    '<path d="M-20,18 C260,26 560,64 880,66" fill="none" stroke="#4a3428" '
+    'stroke-width="14" stroke-linecap="round"/>'
 )
 parts.append(
-    '<path d="M120,40 C210,66 290,96 350,140" fill="none" stroke="#4a3428" '
-    'stroke-width="7" stroke-linecap="round"/>'
+    '<path d="M180,34 C330,58 470,92 590,128" fill="none" stroke="#4a3428" '
+    'stroke-width="8" stroke-linecap="round"/>'
 )
 parts.append(
-    '<path d="M300,74 C360,104 420,128 486,142" fill="none" stroke="#4a3428" '
+    '<path d="M430,52 C540,74 650,92 760,96" fill="none" stroke="#4a3428" '
     'stroke-width="6" stroke-linecap="round"/>'
 )
 cluster_points = [
-    (30, 34), (95, 36), (165, 44), (235, 58), (305, 76), (375, 98), (445, 120),
-    (140, 52), (215, 76), (292, 104), (350, 140), (420, 132), (486, 142),
-    (70, 60), (190, 84), (330, 118),
+    (36, 22), (110, 28), (190, 38), (270, 50), (350, 62), (435, 76), (520, 88),
+    (610, 96), (700, 98), (790, 94), (155, 48), (240, 66), (330, 86), (420, 104),
+    (510, 116), (220, 38), (470, 66), (560, 82), (650, 94), (90, 52), (300, 96),
 ]
 for cx, cy in cluster_points:
-    for _ in range(rng.randint(2, 3)):
-        parts.append(flower(cx + rng.randint(-16, 16), cy + rng.randint(-10, 10), rng.uniform(0.8, 1.25)))
+    for _ in range(rng.randint(3, 5)):
+        parts.append(
+            flower(cx + rng.uniform(-20, 20), cy + rng.uniform(-12, 12), rng.uniform(0.95, 1.5))
+        )
+
+# distant birds (simple double-arc gulls)
+for bx, by, s in [(330, 130, 1.0), (395, 108, 0.8), (470, 140, 1.15), (1030, 84, 0.9), (1095, 104, 0.7)]:
+    parts.append(
+        f'<path d="M{bx - 14 * s:.0f},{by:.0f} q{7 * s:.0f},{-7 * s:.0f} {14 * s:.0f},0 '
+        f'q{7 * s:.0f},{-7 * s:.0f} {14 * s:.0f},0" fill="none" stroke="#202c26" '
+        f'stroke-width="{2 * s:.1f}" stroke-linecap="round"/>'
+    )
 
 # falling petals (animated)
-for _ in range(38):
+for _ in range(44):
     x = rng.randint(40, 1560)
-    y = rng.randint(10, 260)
+    y = rng.randint(10, 280)
     rot = rng.randint(0, 360)
-    scale = rng.uniform(0.7, 1.3)
+    scale = rng.uniform(0.9, 1.7)
     fill = PINKS[rng.randrange(len(PINKS))]
     opacity = rng.uniform(0.5, 0.95)
-    dur = rng.uniform(8, 14)
+    dur = rng.uniform(7, 13)
     delay = -rng.uniform(0, 12)
     parts.append(
         f'<g class="fall" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s">'
@@ -109,6 +164,6 @@ parts.append(
 )
 parts.append("</svg>")
 
-out = Path(__file__).with_name("poster-v6.svg")
+out = Path(__file__).with_name("poster-v7.svg")
 out.write_text("\n".join(parts), encoding="utf-8")
 print(f"wrote {out} ({out.stat().st_size} bytes)")
