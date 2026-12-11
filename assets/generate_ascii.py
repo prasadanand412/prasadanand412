@@ -180,6 +180,8 @@ parts = [
     "100%{transform:translate(0,380px) rotate(120deg)}}"
     ".sunring{transform-box:fill-box;transform-origin:center;animation:spin 44s linear infinite}"
     "@keyframes spin{to{transform:rotate(360deg)}}"
+    ".tw{animation:tw 2.6s ease-in-out infinite alternate}"
+    "@keyframes tw{from{opacity:.25}to{opacity:1}}"
     "</style>",
     '<rect width="1200" height="620" fill="#14201a"/>',
     f'<circle cx="845" cy="182" r="168" fill="none" stroke="#aebfac" stroke-width="2" '
@@ -192,7 +194,7 @@ for r in range(ROWS):
         f'font-family="ui-monospace, Menlo, monospace" font-size="17">{row_text(grid[r])}</text>'
     )
 # falling petal overlays (animated)
-for _ in range(26):
+for _ in range(34):
     x = X0 + rng.uniform(0, COLS * CELL_W)
     y = rng.uniform(20, 380)
     dur = rng.uniform(7, 13)
@@ -204,14 +206,23 @@ for _ in range(26):
         f'<text x="{x:.0f}" y="{y:.0f}" font-family="ui-monospace, Menlo, monospace" '
         f'font-size="{rng.choice([13, 15, 17, 19])}" fill="{fill}" opacity="{opacity:.2f}">*</text></g>'
     )
+# twinkling star overlays (animated)
+for _ in range(24):
+    x = X0 + rng.uniform(0, COLS * CELL_W)
+    y = rng.uniform(24, 300)
+    delay = -rng.uniform(0, 2.6)
+    parts.append(
+        f'<text class="tw" x="{x:.0f}" y="{y:.0f}" font-family="ui-monospace, Menlo, monospace" '
+        f'font-size="13" fill="#dfe8ff" style="animation-delay:{delay:.1f}s">*</text>'
+    )
 parts.append("</svg>")
 
-out = Path(__file__).with_name("poster-ascii-v3.svg")
+out = Path(__file__).with_name("poster-ascii-anim.svg")
 out.write_text("\n".join(parts), encoding="utf-8")
 
 readme = Path(__file__).resolve().parent.parent / "README.md"
 text = readme.read_text(encoding="utf-8")
-img = '<p align="center">\n  <img src="./assets/poster-ascii-v3.svg" alt="Prasad Anand — colored ASCII poster" width="100%" />\n</p>'
+img = '<p align="center">\n  <img src="./assets/poster-ascii-anim.svg" alt="Prasad Anand — animated ASCII poster" width="100%" />\n</p>'
 block = f"<!-- ascii-art:start -->\n{img}\n<!-- ascii-art:end -->"
 if "<!-- ascii-art:start -->" in text:
     text = re.sub(r"<!-- ascii-art:start -->.*?<!-- ascii-art:end -->", block, text, flags=re.S)

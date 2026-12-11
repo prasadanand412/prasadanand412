@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-label="Prasad Anand — colored ASCII poster: Fuji, sun and sakura">
-<style>.fall{animation:fall linear infinite}@keyframes fall{0%{transform:translate(0,-60px) rotate(0deg)}25%{transform:translate(14px,40px) rotate(50deg)}50%{transform:translate(-10px,150px) rotate(-35deg)}75%{transform:translate(12px,260px) rotate(70deg)}100%{transform:translate(0,380px) rotate(120deg)}}.sunring{transform-box:fill-box;transform-origin:center;animation:spin 44s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}</style>
+<style>.fall{animation:fall linear infinite}@keyframes fall{0%{transform:translate(0,-60px) rotate(0deg)}25%{transform:translate(14px,40px) rotate(50deg)}50%{transform:translate(-10px,150px) rotate(-35deg)}75%{transform:translate(12px,260px) rotate(70deg)}100%{transform:translate(0,380px) rotate(120deg)}}.sunring{transform-box:fill-box;transform-origin:center;animation:spin 44s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.tw{animation:tw 2.6s ease-in-out infinite alternate}@keyframes tw{from{opacity:.25}to{opacity:1}}</style>
 <rect width="1200" height="620" fill="#14201a"/>
 <circle cx="845" cy="182" r="168" fill="none" stroke="#aebfac" stroke-width="2" stroke-dasharray="3 10" opacity="0.5" class="sunring"/>
 <text x="90" y="30" xml:space="preserve" font-family="ui-monospace, Menlo, monospace" font-size="17"><tspan>  </tspan><tspan fill="#e8a2b8">o</tspan><tspan>   </tspan><tspan fill="#5f7a6a">.</tspan><tspan>                                   </tspan><tspan fill="#5f7a6a">.</tspan><tspan> </tspan><tspan fill="#5f7a6a">..</tspan><tspan>              </tspan><tspan fill="#5f7a6a">.</tspan><tspan>   </tspan><tspan fill="#5f7a6a">.</tspan><tspan>                                   </tspan></text>
@@ -58,4 +58,36 @@
 <g class="fall" style="animation-duration:8.0s;animation-delay:-0.1s"><text x="118" y="107" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#d97b9c" opacity="0.59">*</text></g>
 <g class="fall" style="animation-duration:7.4s;animation-delay:-9.3s"><text x="206" y="267" font-family="ui-monospace, Menlo, monospace" font-size="19" fill="#fff1f5" opacity="0.88">*</text></g>
 <g class="fall" style="animation-duration:9.4s;animation-delay:-3.7s"><text x="509" y="344" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#e8a2b8" opacity="0.89">*</text></g>
+<g class="fall" style="animation-duration:11.4s;animation-delay:-2.4s"><text x="266" y="132" font-family="ui-monospace, Menlo, monospace" font-size="19" fill="#f2c4d4" opacity="0.67">*</text></g>
+<g class="fall" style="animation-duration:9.6s;animation-delay:-6.1s"><text x="817" y="310" font-family="ui-monospace, Menlo, monospace" font-size="19" fill="#fff1f5" opacity="0.66">*</text></g>
+<g class="fall" style="animation-duration:10.8s;animation-delay:-2.2s"><text x="899" y="237" font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#fff1f5" opacity="0.81">*</text></g>
+<g class="fall" style="animation-duration:7.9s;animation-delay:-4.4s"><text x="1000" y="104" font-family="ui-monospace, Menlo, monospace" font-size="19" fill="#fff1f5" opacity="0.71">*</text></g>
+<g class="fall" style="animation-duration:8.7s;animation-delay:-1.6s"><text x="653" y="350" font-family="ui-monospace, Menlo, monospace" font-size="19" fill="#e8a2b8" opacity="0.90">*</text></g>
+<g class="fall" style="animation-duration:11.6s;animation-delay:-1.4s"><text x="520" y="240" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#d97b9c" opacity="0.58">*</text></g>
+<g class="fall" style="animation-duration:10.4s;animation-delay:-1.1s"><text x="94" y="219" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#f2c4d4" opacity="0.88">*</text></g>
+<g class="fall" style="animation-duration:7.3s;animation-delay:-5.0s"><text x="596" y="33" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#fff1f5" opacity="0.66">*</text></g>
+<text class="tw" x="253" y="266" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-1.7s">*</text>
+<text class="tw" x="289" y="165" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-0.4s">*</text>
+<text class="tw" x="934" y="251" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-0.6s">*</text>
+<text class="tw" x="347" y="190" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-1.8s">*</text>
+<text class="tw" x="595" y="53" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-1.3s">*</text>
+<text class="tw" x="1020" y="278" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-1.3s">*</text>
+<text class="tw" x="342" y="149" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-1.5s">*</text>
+<text class="tw" x="460" y="274" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-0.8s">*</text>
+<text class="tw" x="659" y="33" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-1.6s">*</text>
+<text class="tw" x="1021" y="62" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-0.1s">*</text>
+<text class="tw" x="641" y="91" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-1.5s">*</text>
+<text class="tw" x="417" y="205" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-0.2s">*</text>
+<text class="tw" x="271" y="251" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-2.1s">*</text>
+<text class="tw" x="422" y="286" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-1.6s">*</text>
+<text class="tw" x="1024" y="58" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-0.2s">*</text>
+<text class="tw" x="102" y="262" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-0.5s">*</text>
+<text class="tw" x="788" y="237" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-0.3s">*</text>
+<text class="tw" x="990" y="217" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-2.2s">*</text>
+<text class="tw" x="1097" y="221" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-0.1s">*</text>
+<text class="tw" x="517" y="74" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-0.5s">*</text>
+<text class="tw" x="719" y="65" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-0.4s">*</text>
+<text class="tw" x="1011" y="255" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-0.6s">*</text>
+<text class="tw" x="220" y="266" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-1.8s">*</text>
+<text class="tw" x="228" y="97" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#dfe8ff" style="animation-delay:-2.6s">*</text>
 </svg>
